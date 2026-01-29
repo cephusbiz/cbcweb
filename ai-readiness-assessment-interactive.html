@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Readiness Assessment - Cephus Business Consulting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #c9a961;
+            --accent-light: #e8d4a0;
+            --text-dark: #1a1a2e;
+            --text-light: #f5f5f5;
+            --bg-light: #fefefe;
+            --gradient-primary: linear-gradient(135deg, #1a1a2e 0%, #2d3250 100%);
+            --gradient-accent: linear-gradient(135deg, #c9a961 0%, #e8d4a0 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #fefefe 0%, #f8f6f3 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        .intro {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .progress-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-accent);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        .section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-score {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .rating-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .rating-option {
+            flex: 1;
+            min-width: 60px;
+        }
+
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+
+        .rating-option label {
+            display: block;
+            padding: 0.8rem;
+            text-align: center;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .rating-option label:hover {
+            background: #e8d4a0;
+            transform: translateY(-2px);
+        }
+
+        .rating-option input[type="radio"]:checked + label {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .rating-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            opacity: 0.8;
+        }
+
+        .rating-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .rating-legend-number {
+            background: var(--accent);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(26, 26, 46, 0.3);
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(26, 26, 46, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #results {
+            display: none;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+            margin-top: 3rem;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .total-score {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            color: var(--accent);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-top: 0.5rem;
+        }
+
+        .score-category {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .category-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .category-card {
+            background: #f8f6f3;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-score {
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .interpretation {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .interpretation h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .next-steps {
+            background: #f8f6f3;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .next-steps h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .next-steps li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .next-steps li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--gradient-accent);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(201, 169, 97, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(201, 169, 97, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .rating-options {
+                flex-direction: column;
+            }
+
+            .rating-option {
+                min-width: 100%;
+            }
+
+            .total-score {
+                font-size: 4rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Readiness <span class="highlight">Assessment</span></h1>
+            <p class="subtitle">Know Where You Stand</p>
+        </header>
+
+        <div class="intro">
+            <p><strong>Most businesses are experimenting with AI. Very few are ready to scale.</strong></p>
+            <p style="margin-top: 1rem;">This assessment helps you understand your current AI maturity, identify your biggest gaps, and determine your next right move.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;"><strong>Time:</strong> 5-10 minutes | <strong>Be honest:</strong> This is for you, not for show.</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0 of 30 questions answered</div>
+        </div>
+
+        <form id="assessmentForm">
+            <!-- Questions will be generated by JavaScript -->
+        </form>
+
+        <button type="button" class="submit-btn" id="submitBtn" disabled>Complete Assessment</button>
+
+        <div id="results">
+            <!-- Results will be populated here -->
+        </div>
+    </div>
+
+    <script>
+        const sections = [
+            {
+                title: "Strategy & Direction",
+                questions: [
+                    "We have a documented AI strategy with clear business objectives",
+                    "Our AI initiatives are prioritized based on ROI and business impact",
+                    "Leadership is aligned on AI goals and committed to execution",
+                    "We have defined success metrics for our AI initiatives",
+                    "Our AI roadmap extends beyond current quarter and has executive buy-in"
+                ]
+            },
+            {
+                title: "Execution & Scale",
+                questions: [
+                    "We've successfully moved AI pilots to production-level operations",
+                    "Our AI tools are integrated with core business workflows",
+                    "We have processes to scale successful AI initiatives across the organization",
+                    "Our AI systems are reliable enough for mission-critical operations",
+                    "We can deploy new AI capabilities without disrupting existing operations"
+                ]
+            },
+            {
+                title: "Tools & Technology",
+                questions: [
+                    "We've audited our AI tool stack and eliminated redundancy",
+                    "Our AI tools communicate with each other (integrated, not siloed)",
+                    "We understand the total cost of ownership for our AI stack",
+                    "Tool selection is based on strategic fit, not just features",
+                    "We have clear criteria for evaluating and adopting new AI tools"
+                ]
+            },
+            {
+                title: "Governance & Risk",
+                questions: [
+                    "We have governance policies for AI use (data, privacy, ethics)",
+                    "Our team knows what's allowed and what's prohibited with AI",
+                    "We have processes to manage AI-related risks and compliance",
+                    "Governance enables faster decision-making (not just restriction)",
+                    "We're prepared for increased AI regulation in our industry"
+                ]
+            },
+            {
+                title: "Measurement & ROI",
+                questions: [
+                    "We can prove ROI for our AI investments with data",
+                    "We track leading indicators (not just lagging outcomes)",
+                    "We understand causation (not just correlation) in AI impact",
+                    "Leadership receives regular, meaningful AI performance reports",
+                    "We can defend our AI spending to boards/stakeholders with confidence"
+                ]
+            },
+            {
+                title: "People & Adoption",
+                questions: [
+                    "Our team has the AI fluency needed for their roles",
+                    "AI adoption is widespread (not limited to early adopters)",
+                    "We have change management processes for AI rollouts",
+                    "People trust AI recommendations and use them in their work",
+                    "We're developing AI skills internally (not just buying them)"
+                ]
+            }
+        ];
+
+        const ratingLegend = [
+            { value: 1, label: "Not at all" },
+            { value: 2, label: "Barely" },
+            { value: 3, label: "Somewhat" },
+            { value: 4, label: "Mostly" },
+            { value: 5, label: "Completely" }
+        ];
+
+        let questionNumber = 1;
+        const form = document.getElementById('assessmentForm');
+
+        // Generate form
+        sections.forEach((section, sectionIndex) => {
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'section';
+            sectionDiv.innerHTML = `
+                <h2 class="section-title">Section ${sectionIndex + 1}: ${section.title}</h2>
+                <p class="section-score">Score: <span id="section-${sectionIndex}-score">0</span> / 25</p>
+            `;
+
+            section.questions.forEach((question, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                const questionId = `q${sectionIndex}_${qIndex}`;
+                
+                let optionsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    optionsHTML += `
+                        <div class="rating-option">
+                            <input type="radio" id="${questionId}_${i}" name="${questionId}" value="${i}">
+                            <label for="${questionId}_${i}">${i}</label>
+                        </div>
+                    `;
+                }
+
+                questionDiv.innerHTML = `
+                    <div class="question-text">${questionNumber}. ${question}</div>
+                    <div class="rating-options">${optionsHTML}</div>
+                `;
+
+                sectionDiv.appendChild(questionDiv);
+                questionNumber++;
+            });
+
+            // Add legend to first section only
+            if (sectionIndex === 0) {
+                const legendDiv = document.createElement('div');
+                legendDiv.className = 'rating-legend';
+                legendDiv.innerHTML = ratingLegend.map(item => `
+                    <div class="rating-legend-item">
+                        <div class="rating-legend-number">${item.value}</div>
+                        <span>${item.label}</span>
+                    </div>
+                `).join('');
+                sectionDiv.appendChild(legendDiv);
+            }
+
+            form.appendChild(sectionDiv);
+        });
+
+        // Track progress
+        const totalQuestions = sections.reduce((sum, section) => sum + section.questions.length, 0);
+        let answeredQuestions = 0;
+
+        form.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                updateProgress();
+                updateSectionScores();
+            }
+        });
+
+        function updateProgress() {
+            const allRadios = form.querySelectorAll('input[type="radio"]');
+            const uniqueNames = new Set();
+            allRadios.forEach(radio => uniqueNames.add(radio.name));
+            
+            answeredQuestions = 0;
+            uniqueNames.forEach(name => {
+                if (form.querySelector(`input[name="${name}"]:checked`)) {
+                    answeredQuestions++;
+                }
+            });
+
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `${answeredQuestions} of ${totalQuestions} questions answered`;
+
+            const submitBtn = document.getElementById('submitBtn');
+            if (answeredQuestions === totalQuestions) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'See Your Results →';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.textContent = `Complete Assessment (${totalQuestions - answeredQuestions} remaining)`;
+            }
+        }
+
+        function updateSectionScores() {
+            sections.forEach((section, sectionIndex) => {
+                let sectionScore = 0;
+                section.questions.forEach((question, qIndex) => {
+                    const questionId = `q${sectionIndex}_${qIndex}`;
+                    const selected = form.querySelector(`input[name="${questionId}"]:checked`);
+                    if (selected) {
+                        sectionScore += parseInt(selected.value);
+                    }
+                });
+                document.getElementById(`section-${sectionIndex}-score`).textContent = sectionScore;
+            });
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            showEmailCapture();
+        });
+
+        function showEmailCapture() {
+            const resultsDiv = document.getElementById('results');
+            
+            resultsDiv.innerHTML = `
+                <div class="results-header">
+                    <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; margin-bottom: 1rem;">Get Your Results</h2>
+                    <p style="font-size: 1.1rem; color: var(--secondary); margin-bottom: 2rem;">
+                        Enter your email to see your personalized AI readiness score and recommendations.
+                    </p>
+                    
+                    <form id="emailForm" style="max-width: 500px; margin: 0 auto;">
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <input 
+                                type="text" 
+                                id="userName" 
+                                placeholder="Your Name" 
+                                required
+                                style="flex: 1; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;"
+                            >
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <input 
+                                type="email" 
+                                id="userEmail" 
+                                placeholder="your@email.com" 
+                                required
+                                style="flex: 1; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;"
+                            >
+                        </div>
+                        <button 
+                            type="submit" 
+                            style="width: 100%; padding: 1.2rem; background: var(--gradient-primary); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease;"
+                        >
+                            Show My Results →
+                        </button>
+                        <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.7;">
+                            We respect your privacy. We'll send you a copy of your results and may follow up about how we can help.
+                        </p>
+                    </form>
+                </div>
+            `;
+            
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Handle email form submission
+            document.getElementById('emailForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('userName').value;
+                const email = document.getElementById('userEmail').value;
+                
+                // Calculate scores first
+                let totalScore = 0;
+                const sectionScores = [];
+
+                sections.forEach((section, sectionIndex) => {
+                    let sectionScore = 0;
+                    section.questions.forEach((question, qIndex) => {
+                        const questionId = `q${sectionIndex}_${qIndex}`;
+                        const selected = form.querySelector(`input[name="${questionId}"]:checked`);
+                        if (selected) {
+                            sectionScore += parseInt(selected.value);
+                        }
+                    });
+                    sectionScores.push({ name: section.title, score: sectionScore });
+                    totalScore += sectionScore;
+                });
+
+                // Determine category info
+                let category, categoryDescription, interpretation, nextSteps;
+                
+                if (totalScore >= 120) {
+                    category = "AI Mature - Top 1%";
+                    categoryDescription = "You've moved beyond pilots to operational AI.";
+                    interpretation = "Your challenges are about optimization and staying ahead of the curve.";
+                    nextSteps = "• Explore emerging capabilities (agentic AI, advanced automation)\n• Refine measurement and attribution models\n• Consider advisory support for cutting-edge opportunities";
+                } else if (totalScore >= 90) {
+                    category = "Scaling Phase";
+                    categoryDescription = "You're making progress but hitting scale challenges.";
+                    interpretation = "You have working pilots, but moving to production is harder than expected. Integration, governance, and measurement are your growth areas.";
+                    nextSteps = "• Prioritize integration over new tool adoption\n• Build or strengthen governance frameworks\n• Develop causal measurement models\n• Strategic help creates the most value here";
+                } else if (totalScore >= 60) {
+                    category = "Early Execution";
+                    categoryDescription = "You're experimenting but lack strategic foundation.";
+                    interpretation = "You're using AI tools, but without clear strategy, integration, or measurement. Tool sprawl and ROI questions are starting to emerge.";
+                    nextSteps = "• Audit your existing tools\n• Build a strategic roadmap\n• Establish basic governance\n• Get leadership alignment";
+                } else if (totalScore >= 30) {
+                    category = "Exploration Stage";
+                    categoryDescription = "You're in the AI awareness phase.";
+                    interpretation = "You know AI matters and you're experimenting, but you don't have clear direction or systems yet.";
+                    nextSteps = "• Start with strategy, not tools\n• Identify highest-value use cases\n• Get leadership alignment\n• Focus on quick wins";
+                } else {
+                    category = "Getting Started";
+                    categoryDescription = "You're at the beginning of the journey.";
+                    interpretation = "AI is on your radar but you haven't started meaningful implementation yet.";
+                    nextSteps = "• Educate leadership on AI opportunities\n• Assess where AI creates most value\n• Start with one high-value pilot\n• Build foundational AI literacy";
+                }
+
+                // Format section breakdown
+                const sortedByScore = [...sectionScores].sort((a, b) => a.score - b.score);
+                const weakest = sortedByScore[0];
+                const strongest = sortedByScore[sortedByScore.length - 1];
+                
+                const sectionBreakdown = sectionScores.map(s => 
+                    s.name + ': ' + s.score + '/25'
+                ).join('\n');
+
+                const submissionDate = new Date().toLocaleString('en-US', {
+                    dateStyle: 'full',
+                    timeStyle: 'short'
+                });
+
+                // Show loading state
+                const submitButton = e.target.querySelector('button[type="submit"]');
+                submitButton.textContent = 'Sending...';
+                submitButton.disabled = true;
+
+                try {
+                    // Send email via Google Apps Script
+                    const response = await fetch('https://script.google.com/macros/s/AKfycbz0NY7cqBZSsEbYZNiWU2U3-jSHfvDg-XKcmQBjvafNCmZYCaTJLELwz5FdAxo2SB_s/exec', {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            totalScore: totalScore,
+                            category: category,
+                            categoryDescription: categoryDescription,
+                            sectionBreakdown: sectionBreakdown,
+                            weakestArea: weakest.name + ' (' + weakest.score + '/25)',
+                            strongestArea: strongest.name + ' (' + strongest.score + '/25)',
+                            interpretation: interpretation,
+                            nextSteps: nextSteps,
+                            submissionDate: submissionDate
+                        })
+                    });
+
+                    // Show results after submission attempt
+                    calculateResults(name);
+                } catch (error) {
+                    console.error('Email error:', error);
+                    // Still show results even if email fails
+                    calculateResults(name);
+                }
+            });
+        }
+
+        function calculateResults(userName = '') {
+            let totalScore = 0;
+            const sectionScores = [];
+
+            sections.forEach((section, sectionIndex) => {
+                let sectionScore = 0;
+                section.questions.forEach((question, qIndex) => {
+                    const questionId = `q${sectionIndex}_${qIndex}`;
+                    const selected = form.querySelector(`input[name="${questionId}"]:checked`);
+                    if (selected) {
+                        sectionScore += parseInt(selected.value);
+                    }
+                });
+                sectionScores.push({ name: section.title, score: sectionScore });
+                totalScore += sectionScore;
+            });
+
+            displayResults(totalScore, sectionScores, userName);
+        }
+
+        function calculateResults() {
+            let totalScore = 0;
+            const sectionScores = [];
+
+            sections.forEach((section, sectionIndex) => {
+                let sectionScore = 0;
+                section.questions.forEach((question, qIndex) => {
+                    const questionId = `q${sectionIndex}_${qIndex}`;
+                    const selected = form.querySelector(`input[name="${questionId}"]:checked`);
+                    if (selected) {
+                        sectionScore += parseInt(selected.value);
+                    }
+                });
+                sectionScores.push({ name: section.title, score: sectionScore });
+                totalScore += sectionScore;
+            });
+
+            displayResults(totalScore, sectionScores);
+        }
+
+        function displayResults(totalScore, sectionScores, userName = '') {
+            const resultsDiv = document.getElementById('results');
+            
+            // Determine category and interpretation
+            let category, subtitle, interpretation, nextSteps;
+            
+            if (totalScore >= 120) {
+                category = "AI Mature";
+                subtitle = "You're in the top 1%";
+                interpretation = "You've moved beyond pilots to operational AI. Your challenges are about optimization and staying ahead of the curve.";
+                nextSteps = [
+                    "Explore emerging capabilities (agentic AI, advanced automation)",
+                    "Refine measurement and attribution models",
+                    "Share your playbook internally for scale",
+                    "Consider advisory support for cutting-edge opportunities"
+                ];
+            } else if (totalScore >= 90) {
+                category = "Scaling Phase";
+                subtitle = "You're making progress but hitting scale challenges";
+                interpretation = "You have working pilots, but moving to production is harder than expected. Integration, governance, and measurement are your growth areas.";
+                nextSteps = [
+                    "Prioritize integration over new tool adoption",
+                    "Build or strengthen governance frameworks",
+                    "Develop causal measurement models",
+                    "Invest in change management and adoption",
+                    "<strong>Most businesses in this phase need strategic help to break through</strong>"
+                ];
+            } else if (totalScore >= 60) {
+                category = "Early Execution";
+                subtitle = "You're experimenting but lack strategic foundation";
+                interpretation = "You're using AI tools, but without clear strategy, integration, or measurement. Tool sprawl and ROI questions are starting to emerge.";
+                nextSteps = [
+                    "Stop adding tools and audit what you have",
+                    "Build a strategic roadmap with prioritized use cases",
+                    "Establish basic governance policies",
+                    "Define success metrics for current initiatives",
+                    "Get leadership alignment on AI direction",
+                    "<strong>This is the perfect time to bring in strategic guidance</strong>"
+                ];
+            } else if (totalScore >= 30) {
+                category = "Exploration Stage";
+                subtitle = "You're in the AI awareness phase";
+                interpretation = "You know AI matters and you're experimenting, but you don't have clear direction or systems yet.";
+                nextSteps = [
+                    "Start with strategy, not tools",
+                    "Identify your highest-value use cases",
+                    "Get leadership alignment on 2-3 priority initiatives",
+                    "Focus on quick wins to build momentum",
+                    "Avoid tool sprawl by being selective",
+                    "<strong>Strategic planning now will save you from costly missteps</strong>"
+                ];
+            } else {
+                category = "Getting Started";
+                subtitle = "You're at the beginning of the journey";
+                interpretation = "AI is on your radar but you haven't started meaningful implementation yet.";
+                nextSteps = [
+                    "Educate leadership on AI opportunities in your industry",
+                    "Assess where AI could create the most business value",
+                    "Start with one high-value, low-risk pilot",
+                    "Build foundational AI literacy in your team",
+                    "Plan for governance from day one",
+                    "<strong>Consider an AI readiness workshop to accelerate learning</strong>"
+                ];
+            }
+
+            // Find weakest and strongest areas
+            const sortedByScore = [...sectionScores].sort((a, b) => a.score - b.score);
+            const weakest = sortedByScore[0];
+            const strongest = sortedByScore[sortedByScore.length - 1];
+
+            resultsDiv.innerHTML = `
+                ${userName ? `<p style="text-align: center; font-size: 1.2rem; color: var(--secondary); margin-bottom: 2rem;">Thanks, <strong>${userName}</strong>! Here's your assessment:</p>` : ''}
+                <div class="results-header">
+                    <div class="total-score">${totalScore}</div>
+                    <div class="score-label">out of 150 points</div>
+                    <h2 class="score-category">${category}</h2>
+                    <p style="font-size: 1.1rem; color: var(--secondary); font-style: italic;">${subtitle}</p>
+                </div>
+
+                <div class="interpretation">
+                    <h3>What This Means</h3>
+                    <p>${interpretation}</p>
+                </div>
+
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin: 2rem 0 1rem 0;">Your Category Breakdown</h3>
+                <div class="category-breakdown">
+                    ${sectionScores.map(section => `
+                        <div class="category-card">
+                            <div class="category-name">${section.name}</div>
+                            <div class="category-score">${section.score}<span style="font-size: 1rem; color: var(--secondary);">/25</span></div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <p style="margin-top: 1rem; font-weight: 600;">
+                    <span style="color: var(--accent);">↓ Weakest Area:</span> ${weakest.name} (${weakest.score}/25)<br>
+                    <span style="color: var(--accent);">↑ Strongest Area:</span> ${strongest.name} (${strongest.score}/25)
+                </p>
+
+                <div class="next-steps">
+                    <h4>What to Do Next</h4>
+                    <ul>
+                        ${nextSteps.map(step => `<li>${step}</li>`).join('')}
+                    </ul>
+                    
+                    <a href="https://calendly.com/cephusbusinessconsulting" class="cta-button" target="_blank">
+                        Schedule a Conversation →
+                    </a>
+                    
+                    <p style="margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.8;">
+                        Bring your results. We'll review your scores, identify your critical gaps, and explore whether we're a good fit to work together. No pressure, no hard sell—just an honest conversation.
+                    </p>
+                </div>
+            `;
+
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
